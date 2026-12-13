@@ -3,6 +3,7 @@ import { RotateCcw } from 'lucide-react';
 import IntroScreen from './components/IntroScreen';
 import EntranceVideo from './components/EntranceVideo';
 import SuperstarReveal from './components/SuperstarReveal';
+import DocumentaryStory from './components/DocumentaryStory';
 import HallOfFame from './components/HallOfFame';
 import StrengthSection from './components/StrengthSection';
 import FamilySection from './components/FamilySection';
@@ -22,10 +23,10 @@ function MainExperience({ onReliveEntrance }) {
     <div className="min-h-[100svh] bg-[#050505] text-white">
       {/* Sleek single-row sticky Arena Top Bar (mobile-first, zero overflow at 360px, no mute toggle) */}
       <header
-        className="fixed inset-x-0 top-0 z-40 border-b border-[#D4AF37]/15 bg-[#050505]/90 backdrop-blur-md"
+        className="fixed inset-x-0 top-0 z-40 border-b border-[#D4AF37]/15 bg-[#050505]/92 backdrop-blur-md"
         style={{ paddingTop: 'var(--sat)' }}
       >
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1 px-3 sm:gap-3 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1 px-2.5 sm:gap-3 sm:px-6">
           <button
             type="button"
             onClick={() => scrollToSection('superstar-reveal')}
@@ -36,40 +37,47 @@ function MainExperience({ onReliveEntrance }) {
 
           <nav
             aria-label="Section navigation"
-            className="no-scrollbar flex items-center gap-0.5 overflow-x-auto text-[10px] font-semibold tracking-wider uppercase sm:gap-2 sm:text-xs"
+            className="no-scrollbar flex items-center gap-0.5 overflow-x-auto text-[9.5px] font-semibold tracking-wider uppercase sm:gap-2 sm:text-xs"
           >
             <button
               type="button"
+              onClick={() => scrollToSection('documentary-story')}
+              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
+            >
+              Story
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection('hall-of-fame')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/80 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-3"
+              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
             >
               Gallery
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('built-different')}
-              className="hidden shrink-0 rounded-full px-3 py-1.5 text-white/80 transition hover:bg-white/10 hover:text-[#F6E08A] sm:inline-block"
+              className="hidden shrink-0 rounded-full px-2.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:inline-block"
             >
               Strength
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('family-champion')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/80 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-3"
+              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
             >
               Family
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('championship-reveal')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/80 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-3"
+              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
             >
               Belt
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('birthday-letter')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/80 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-3"
+              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
             >
               Letter
             </button>
@@ -80,23 +88,25 @@ function MainExperience({ onReliveEntrance }) {
             onClick={onReliveEntrance}
             title="Relive the Entrance"
             aria-label="Relive the entrance"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#101010] text-[#F6E08A] transition hover:border-[#D4AF37] hover:bg-[#D4AF37]/15"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#101010] text-[#F6E08A] transition hover:border-[#D4AF37] hover:bg-[#D4AF37]/15 sm:h-9 sm:w-9"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
       </header>
 
       <main>
-        <SuperstarReveal onExploreHallOfFame={() => scrollToSection('hall-of-fame')} />
-        <HallOfFame />
+        <SuperstarReveal onExploreDocumentary={() => scrollToSection('documentary-story')} />
+        <DocumentaryStory onExploreGallery={() => scrollToSection('hall-of-fame')} />
         <StrengthSection />
         <FamilySection />
+        <HallOfFame />
         <ChampionshipReveal />
         <BirthdayLetter />
         <FinalScreen
           onReliveEntrance={onReliveEntrance}
-          onVisitHallOfFame={() => scrollToSection('hall-of-fame')}
+          onRevisitDocumentary={() => scrollToSection('documentary-story')}
+          onExploreHallOfFame={() => scrollToSection('hall-of-fame')}
         />
       </main>
     </div>
@@ -139,7 +149,6 @@ export default function App() {
     }
   }, []);
 
-  // Synchronously starts video with audio inside the ENTER THE ARENA click handler
   const handleEnterArena = useCallback(() => {
     setStage('video');
     startVideoPlayback();
@@ -175,7 +184,6 @@ export default function App() {
         <IntroScreen key={introRunId} onEnterArena={handleEnterArena} />
       )}
 
-      {/* Kept mounted from page load for instant synchronous unmuted playback on click */}
       <EntranceVideo
         videoRef={videoRef}
         active={stage === 'video'}

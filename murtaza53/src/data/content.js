@@ -16,13 +16,11 @@ export const SITE_CONTENT = {
   },
 
   superstar: {
-    preTitle: 'LADIES AND GENTLEMEN...',
-    momentLine: 'THE MOMENT HAS ARRIVED.',
+    preTitle: 'THE MOMENT HAS ARRIVED.',
     hypeLine: 'INTRODUCING...',
     name: 'MURTAZA!',
     tagline: 'THE UNDISPUTED LEGEND.',
     subTagline: '53 YEARS OF PURE STRENGTH.',
-    announcerCall: '"Making his way into the main event… the one and only… MURTAZA!"',
     stats: [
       { label: 'NAME', value: 'MURTAZA' },
       { label: 'AGE', value: '53' },
@@ -32,7 +30,56 @@ export const SITE_CONTENT = {
     ],
   },
 
+  documentary: {
+    eyebrow: 'A PERSONAL DOCUMENTARY',
+    heading: 'THE STORY OF A LEGEND.',
+    subtitle: 'EVERY PICTURE HOLDS A MEMORY.',
+    chapters: [
+      {
+        id: 'early',
+        code: '01',
+        title: 'CHAPTER 01 — THE EARLY YEARS',
+        shortTitle: '01 · Early Years',
+        headline: 'EVERY LEGEND HAS A BEGINNING.',
+        categories: ['early'],
+      },
+      {
+        id: 'man',
+        code: '02',
+        title: 'CHAPTER 02 — THE MAN',
+        shortTitle: '02 · The Man',
+        headline: 'A MAN OF CHARACTER.',
+        categories: ['man'],
+      },
+      {
+        id: 'strength',
+        code: '03',
+        title: 'CHAPTER 03 — BUILT DIFFERENT',
+        shortTitle: '03 · Built Different',
+        headline: 'STRENGTH IS MORE THAN WHAT YOU LIFT.',
+        categories: ['strength'],
+      },
+      {
+        id: 'family',
+        code: '04',
+        title: 'CHAPTER 04 — THE FAMILY CHAMPION',
+        shortTitle: '04 · Family Champion',
+        headline: 'HIS GREATEST ACHIEVEMENT IS THE FAMILY HE LOVES.',
+        categories: ['family'],
+      },
+      {
+        id: 'memories',
+        code: '05',
+        title: 'CHAPTER 05 — THE MEMORIES',
+        shortTitle: '05 · The Memories',
+        headline: 'MOMENTS THAT BECOME MEMORIES. MEMORIES THAT BECOME LEGACY.',
+        categories: ['legendary', 'memories'],
+      },
+    ],
+  },
+
   hallOfFame: {
+    eyebrow: 'COMPLETE INTERACTIVE ARCHIVE',
     heading: 'THE HALL OF FAME',
     subtitle: 'EVERY LEGEND HAS A STORY.',
     categories: [
@@ -82,16 +129,10 @@ export const SITE_CONTENT = {
   },
 
   builtDifferent: {
-    eyebrow: 'THE CODE OF A CHAMPION',
+    eyebrow: 'BUILT DIFFERENT',
     heading: 'BUILT DIFFERENT.',
-    pillars: [
-      'STRENGTH.',
-      'DISCIPLINE.',
-      'RESILIENCE.',
-      'DEDICATION.',
-      'FAMILY.',
-      'LOVE.',
-    ],
+    subheading: 'NOT JUST STRONG. UNSTOPPABLE.',
+    pillars: ['STRENGTH.', 'DISCIPLINE.', 'RESILIENCE.', 'DEDICATION.', 'FAMILY.'],
     message:
       "True strength isn't just about what you can lift. It's about everything you carry and everyone you stand strong for.",
   },
@@ -133,6 +174,7 @@ export const SITE_CONTENT = {
     subHeadline: 'THE GREATEST OF ALL TIME.',
     footnote: 'MADE WITH LOVE FOR DAD.',
     reliveLabel: 'RELIVE THE ENTRANCE',
-    galleryLabel: 'VISIT THE HALL OF FAME',
+    docLabel: 'REVISIT THE DOCUMENTARY',
+    galleryLabel: 'EXPLORE THE HALL OF FAME',
   },
 };

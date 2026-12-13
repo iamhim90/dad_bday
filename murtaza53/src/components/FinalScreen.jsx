@@ -1,18 +1,29 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Images, RotateCcw } from 'lucide-react';
+import { Film, Images, RotateCcw } from 'lucide-react';
 import { SITE_CONTENT } from '../data/content';
 import { MEDIA_ASSETS } from '../data/assets';
 
-export default function FinalScreen({ onReliveEntrance, onVisitHallOfFame }) {
-  const { lines, greeting, subHeadline, footnote, reliveLabel, galleryLabel } =
-    SITE_CONTENT.finalScreen;
+export default function FinalScreen({
+  onReliveEntrance,
+  onRevisitDocumentary,
+  onExploreHallOfFame,
+}) {
+  const {
+    lines,
+    greeting,
+    subHeadline,
+    footnote,
+    reliveLabel,
+    docLabel,
+    galleryLabel,
+  } = SITE_CONTENT.finalScreen;
 
   return (
     <section
       id="final-arena"
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden border-t border-[#D4AF37]/25 bg-[#050505] px-5 py-16 text-center sm:px-6"
-      style={{ paddingTop: 'calc(var(--sat) + 64px)', paddingBottom: 'calc(var(--sab) + 40px)' }}
+      style={{ paddingTop: 'calc(var(--sat) + 64px)', paddingBottom: 'calc(var(--sab) + 48px)' }}
     >
       {/* Dramatic arena spotlights */}
       <div className="pointer-events-none absolute inset-0">
@@ -20,9 +31,10 @@ export default function FinalScreen({ onReliveEntrance, onVisitHallOfFame }) {
         <div className="arena-beam-left absolute inset-0" />
         <div className="arena-beam-right absolute inset-0" />
         <div className="arena-smoke absolute -inset-16" />
+        <div className="film-grain absolute inset-0" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
         {/* Strongest portrait framed in championship gold */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
@@ -87,23 +99,32 @@ export default function FinalScreen({ onReliveEntrance, onVisitHallOfFame }) {
           {footnote}
         </p>
 
-        {/* Action Buttons */}
-        <div className="mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
+        {/* Three Working Navigation Buttons */}
+        <div className="mt-8 flex w-full max-w-3xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
           <button
             type="button"
             onClick={onReliveEntrance}
-            className="btn-arena-primary font-display inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-lg border-2 border-[#D4AF37] bg-gradient-to-b from-[#ef2b33] to-[#b51218] px-7 py-3 text-xl tracking-wider text-white transition active:scale-95 sm:w-auto"
+            className="btn-arena-primary font-display inline-flex min-h-[54px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border-2 border-[#D4AF37] bg-gradient-to-b from-[#ef2b33] to-[#b51218] px-6 py-3 text-lg tracking-wider text-white transition active:scale-95 sm:w-auto"
           >
-            <RotateCcw className="h-5 w-5 shrink-0" />
+            <RotateCcw className="h-4 w-4 shrink-0" />
             <span>{reliveLabel}</span>
           </button>
 
           <button
             type="button"
-            onClick={onVisitHallOfFame}
-            className="font-display inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-lg border border-[#D4AF37]/60 bg-[#101010] px-7 py-3 text-xl tracking-wider text-[#F6E08A] transition hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 active:scale-95 sm:w-auto"
+            onClick={onRevisitDocumentary}
+            className="font-display inline-flex min-h-[54px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#D4AF37]/60 bg-[#101010] px-6 py-3 text-lg tracking-wider text-[#F6E08A] transition hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 active:scale-95 sm:w-auto"
           >
-            <Images className="h-5 w-5 shrink-0" />
+            <Film className="h-4 w-4 shrink-0" />
+            <span>{docLabel}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onExploreHallOfFame}
+            className="font-display inline-flex min-h-[54px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-[#101010] px-6 py-3 text-lg tracking-wider text-white transition hover:border-[#D4AF37] hover:text-[#F6E08A] active:scale-95 sm:w-auto"
+          >
+            <Images className="h-4 w-4 shrink-0" />
             <span>{galleryLabel}</span>
           </button>
         </div>

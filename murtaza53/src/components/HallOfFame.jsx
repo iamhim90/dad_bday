@@ -32,17 +32,16 @@ export default function HallOfFame() {
   return (
     <section
       id="hall-of-fame"
-      className="relative border-t border-[#D4AF37]/20 bg-[#050505] px-4 py-20 sm:px-6 sm:py-28"
+      className="relative scroll-mt-14 border-t border-[#D4AF37]/20 bg-[#060606] px-4 py-20 sm:px-6 sm:py-28"
     >
-      {/* Ambient spotlight glow */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(212,175,55,0.14),transparent_75%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(212,175,55,0.12),transparent_75%)]" />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Section header */}
         <div className="text-center">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#101010] px-4 py-1.5 text-[11px] font-semibold tracking-[0.26em] text-[#D4AF37] uppercase">
             <Images className="h-3.5 w-3.5" />
-            <span>{PHOTOS.length} ARCHIVAL PHOTOGRAPHS</span>
+            <span>{SITE_CONTENT.hallOfFame.eyebrow}</span>
           </div>
 
           <h2 className="font-display text-4xl text-white sm:text-6xl md:text-7xl">
