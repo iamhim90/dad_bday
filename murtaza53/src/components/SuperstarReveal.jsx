@@ -8,8 +8,8 @@ export default function SuperstarReveal({ onExploreDocumentary }) {
   return (
     <section
       id="superstar-reveal"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[#050505] px-4 py-12 text-center sm:px-6"
-      style={{ paddingTop: 'calc(var(--sat) + 72px)' }}
+      className="relative flex min-h-[100svh] scroll-mt-4 flex-col items-center justify-center overflow-hidden bg-[#050505] px-4 py-14 text-center sm:px-6"
+      style={{ paddingTop: 'calc(var(--sat) + 56px)' }}
     >
       {/* Subtle atmospheric portrait backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

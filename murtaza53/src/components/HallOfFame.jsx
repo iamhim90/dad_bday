@@ -53,8 +53,8 @@ export default function HallOfFame() {
           </p>
         </div>
 
-        {/* Sticky mobile-friendly horizontal category selector */}
-        <div className="sticky top-14 z-30 -mx-4 mt-10 border-y border-white/10 bg-[#050505]/92 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-full sm:border sm:px-3">
+        {/* Sticky mobile-friendly horizontal category selector (clears top-right M53 pill cleanly) */}
+        <div className="sticky top-16 z-30 -mx-4 mt-8 border-y border-white/10 bg-[#050505]/95 px-4 py-2.5 sm:mx-0 sm:mt-10 sm:rounded-full sm:border sm:px-3">
           <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
             <button
               type="button"

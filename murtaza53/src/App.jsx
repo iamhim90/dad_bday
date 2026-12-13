@@ -1,7 +1,7 @@
-import React, { useCallback, useRef, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import IntroScreen from './components/IntroScreen';
 import EntranceVideo from './components/EntranceVideo';
+import FloatingNav from './components/FloatingNav';
 import SuperstarReveal from './components/SuperstarReveal';
 import DocumentaryStory from './components/DocumentaryStory';
 import HallOfFame from './components/HallOfFame';
@@ -21,79 +21,10 @@ function MainExperience({ onReliveEntrance }) {
 
   return (
     <div className="min-h-[100svh] bg-[#050505] text-white">
-      {/* Sleek single-row sticky Arena Top Bar (mobile-first, zero overflow at 360px, no mute toggle) */}
-      <header
-        className="fixed inset-x-0 top-0 z-40 border-b border-[#D4AF37]/15 bg-[#050505]/92 backdrop-blur-md"
-        style={{ paddingTop: 'var(--sat)' }}
-      >
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1 px-2.5 sm:gap-3 sm:px-6">
-          <button
-            type="button"
-            onClick={() => scrollToSection('superstar-reveal')}
-            className="font-display shrink-0 text-sm tracking-wider text-white sm:text-xl"
-          >
-            MURTAZA <span className="text-[#D4AF37]">53</span>
-          </button>
-
-          <nav
-            aria-label="Section navigation"
-            className="no-scrollbar flex items-center gap-0.5 overflow-x-auto text-[9.5px] font-semibold tracking-wider uppercase sm:gap-2 sm:text-xs"
-          >
-            <button
-              type="button"
-              onClick={() => scrollToSection('documentary-story')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
-            >
-              Story
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('hall-of-fame')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
-            >
-              Gallery
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('built-different')}
-              className="hidden shrink-0 rounded-full px-2.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:inline-block"
-            >
-              Strength
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('family-champion')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
-            >
-              Family
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('championship-reveal')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
-            >
-              Belt
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('birthday-letter')}
-              className="shrink-0 rounded-full px-1.5 py-1.5 text-white/85 transition hover:bg-white/10 hover:text-[#F6E08A] sm:px-2.5"
-            >
-              Letter
-            </button>
-          </nav>
-
-          <button
-            type="button"
-            onClick={onReliveEntrance}
-            title="Relive the Entrance"
-            aria-label="Relive the entrance"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#101010] text-[#F6E08A] transition hover:border-[#D4AF37] hover:bg-[#D4AF37]/15 sm:h-9 sm:w-9"
-          >
-            <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-          </button>
-        </div>
-      </header>
+      <FloatingNav
+        onReliveEntrance={onReliveEntrance}
+        onNavigateSection={scrollToSection}
+      />
 
       <main>
         <SuperstarReveal onExploreDocumentary={() => scrollToSection('documentary-story')} />
@@ -120,9 +51,24 @@ export default function App() {
   const videoRef = useRef(null);
   const completedRef = useRef(false);
   const [isBuffering, setIsBuffering] = useState(false);
+  const [bufferedPct, setBufferedPct] = useState(0);
+  const [preloadMode, setPreloadMode] = useState('metadata');
   const [needsManualTap, setNeedsManualTap] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [videoProgress, setVideoProgress] = useState(0);
+
+  // Defer heavy video auto-buffering until initial JS/fonts finish booting (helps slow 3G)
+  useEffect(() => {
+    const t = setTimeout(() => setPreloadMode('auto'), 1000);
+    return () => clearTimeout(t);
+  }, []);
+
+  const updateBuffered = useCallback(() => {
+    const vid = videoRef.current;
+    if (!vid || !vid.duration || !vid.buffered || vid.buffered.length === 0) return;
+    const end = vid.buffered.end(vid.buffered.length - 1);
+    setBufferedPct(Math.min(100, (end / vid.duration) * 100));
+  }, []);
 
   const startVideoPlayback = useCallback(() => {
     const vid = videoRef.current;
@@ -131,6 +77,7 @@ export default function App() {
     setVideoError(false);
     setNeedsManualTap(false);
     setIsBuffering(vid.readyState < 3);
+    updateBuffered();
 
     try {
       vid.muted = false;
@@ -147,7 +94,7 @@ export default function App() {
       setIsBuffering(false);
       setNeedsManualTap(true);
     }
-  }, []);
+  }, [updateBuffered]);
 
   const handleEnterArena = useCallback(() => {
     setStage('video');
@@ -187,11 +134,17 @@ export default function App() {
       <EntranceVideo
         videoRef={videoRef}
         active={stage === 'video'}
+        preloadMode={preloadMode}
         isBuffering={isBuffering}
+        bufferedPct={bufferedPct}
         needsManualTap={needsManualTap}
         hasError={videoError}
         progress={videoProgress}
-        onCanPlay={() => setIsBuffering(false)}
+        onProgress={updateBuffered}
+        onCanPlay={() => {
+          updateBuffered();
+          setIsBuffering(false);
+        }}
         onPlaying={() => {
           setIsBuffering(false);
           setNeedsManualTap(false);

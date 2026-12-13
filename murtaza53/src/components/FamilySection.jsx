@@ -65,6 +65,8 @@ export default function FamilySection() {
             >
               <img
                 src={leadPanorama.src}
+                srcSet={`${leadPanorama.thumb} 480w, ${leadPanorama.src} ${leadPanorama.width}w`}
+                sizes="(max-width: 640px) 92vw, 960px"
                 alt="Murtaza with his family"
                 width={leadPanorama.width}
                 height={leadPanorama.height}
@@ -86,7 +88,9 @@ export default function FamilySection() {
                 className="mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#14100b] p-2 shadow-[0_18px_45px_rgba(0,0,0,0.65)]"
               >
                 <img
-                  src={photo.src}
+                  src={photo.thumb}
+                  srcSet={`${photo.thumb} 480w, ${photo.src} ${photo.width}w`}
+                  sizes="(max-width: 640px) 90vw, 340px"
                   alt="Murtaza family moment"
                   width={photo.width}
                   height={photo.height}

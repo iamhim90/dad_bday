@@ -7,7 +7,7 @@ export default function PhotoLightbox({ photos, currentIndex, onChangeIndex, onC
   const photo = photos[currentIndex];
   const [imgLoaded, setImgLoaded] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
-  const touchStartRef = useRef({ x: 0, y: 0, active: false });
+  const touchStateRef = useRef({ x: 0, y: 0, axis: null });
 
   const categoryMeta = SITE_CONTENT.hallOfFame.categories.find(
     (c) => c.id === photo?.category
@@ -23,7 +23,7 @@ export default function PhotoLightbox({ photos, currentIndex, onChangeIndex, onC
     onChangeIndex((currentIndex + 1) % total);
   }, [currentIndex, total, onChangeIndex]);
 
-  // Lock page scroll and listen for keyboard arrows / escape
+  // Lock page scroll & handle Escape/Arrow keys cleanly
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -52,30 +52,32 @@ export default function PhotoLightbox({ photos, currentIndex, onChangeIndex, onC
 
   const handleTouchStart = (e) => {
     if (e.touches.length !== 1) return;
-    touchStartRef.current = {
+    touchStateRef.current = {
       x: e.touches[0].clientX,
       y: e.touches[0].clientY,
-      active: true,
+      axis: null,
     };
   };
 
   const handleTouchMove = (e) => {
-    if (!touchStartRef.current.active || e.touches.length !== 1) return;
-    const dx = e.touches[0].clientX - touchStartRef.current.x;
-    const dy = e.touches[0].clientY - touchStartRef.current.y;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      setDragOffset(dx * 0.35);
+    if (e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - touchStateRef.current.x;
+    const dy = e.touches[0].clientY - touchStateRef.current.y;
+    if (!touchStateRef.current.axis && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      touchStateRef.current.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    }
+    if (touchStateRef.current.axis === 'x') {
+      setDragOffset(Math.max(-110, Math.min(110, dx * 0.45)));
     }
   };
 
   const handleTouchEnd = (e) => {
-    if (!touchStartRef.current.active) return;
-    const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
-    const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
-    touchStartRef.current.active = false;
+    const dx = e.changedTouches[0].clientX - touchStateRef.current.x;
+    const wasHorizontal = touchStateRef.current.axis === 'x';
+    touchStateRef.current.axis = null;
     setDragOffset(0);
 
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+    if (wasHorizontal && Math.abs(dx) > 42) {
       if (dx < 0) goNext();
       else goPrev();
     }
@@ -92,7 +94,7 @@ export default function PhotoLightbox({ photos, currentIndex, onChangeIndex, onC
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-black/96 backdrop-blur-md select-none"
+      className="fixed inset-0 z-50 flex h-[100dvh] flex-col justify-between bg-[#050505] select-none touch-pan-y"
       style={{
         paddingTop: 'calc(var(--sat) + 10px)',
         paddingBottom: 'calc(var(--sab) + 14px)',
@@ -107,7 +109,7 @@ export default function PhotoLightbox({ photos, currentIndex, onChangeIndex, onC
           <span className="font-condensed text-xs tracking-[0.22em] text-[#D4AF37] uppercase">
             {categoryMeta?.title || 'HALL OF FAME'}
           </span>
-          <span className="text-xs font-medium text-white/60">
+          <span className="text-xs font-medium text-white/70">
             {currentIndex + 1} / {total}
           </span>
         </div>
@@ -116,7 +118,7 @@ export default function PhotoLightbox({ photos, currentIndex, onChangeIndex, onC
           type="button"
           onClick={onClose}
           aria-label="Close photograph viewer"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:border-[#D4AF37] hover:bg-white/20"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition active:scale-95 hover:border-[#D4AF37] hover:bg-white/20"
         >
           <X className="h-5 w-5" />
         </button>
@@ -139,19 +141,18 @@ export default function PhotoLightbox({ photos, currentIndex, onChangeIndex, onC
           alt={photo.caption || `Murtaza — ${categoryMeta?.shortTitle || 'Hall of Fame'}`}
           onLoad={() => setImgLoaded(true)}
           style={{
-            transform: `translate3d(${dragOffset}px, 0, 0)`,
+            transform: dragOffset !== 0 ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
           }}
-          className={`max-h-[76svh] max-w-full rounded-md object-contain shadow-[0_20px_70px_rgba(0,0,0,0.9)] transition-opacity duration-300 ${
+          className={`max-h-[74dvh] max-w-full rounded-md object-contain shadow-[0_20px_70px_rgba(0,0,0,0.9)] transition-opacity duration-250 ${
             imgLoaded ? 'opacity-100' : 'opacity-40'
           }`}
         />
 
-        {/* Desktop & tablet side arrows */}
         <button
           type="button"
           onClick={goPrev}
           aria-label="Previous photograph"
-          className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white transition hover:border-[#D4AF37] hover:bg-black sm:flex"
+          className="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition hover:border-[#D4AF37] hover:bg-black sm:flex"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
@@ -160,39 +161,35 @@ export default function PhotoLightbox({ photos, currentIndex, onChangeIndex, onC
           type="button"
           onClick={goNext}
           aria-label="Next photograph"
-          className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white transition hover:border-[#D4AF37] hover:bg-black sm:flex"
+          className="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition hover:border-[#D4AF37] hover:bg-black sm:flex"
         >
           <ChevronRight className="h-6 w-6" />
         </button>
       </div>
 
-      {/* Bottom caption + mobile thumb-friendly Previous / Next controls */}
+      {/* Mobile thumb-friendly Previous / Next controls */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="relative z-20 flex flex-col items-center gap-3 px-4 pt-2"
       >
-        {photo.caption && (
-          <p className="max-w-lg text-center text-sm text-white/85">{photo.caption}</p>
-        )}
-
         <div className="flex w-full max-w-xs items-center justify-between gap-4 sm:hidden">
           <button
             type="button"
             onClick={goPrev}
             aria-label="Previous photograph"
-            className="flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-full border border-white/20 bg-white/10 text-xs font-semibold tracking-wider text-white uppercase active:scale-95"
+            className="flex min-h-[46px] flex-1 items-center justify-center gap-1 rounded-full border border-white/20 bg-white/10 text-xs font-semibold tracking-wider text-white uppercase active:scale-95"
           >
             <ChevronLeft className="h-4 w-4" />
             <span>Prev</span>
           </button>
 
-          <span className="text-[11px] tracking-widest text-white/45 uppercase">Swipe</span>
+          <span className="text-[11px] tracking-widest text-white/50 uppercase">Swipe</span>
 
           <button
             type="button"
             onClick={goNext}
             aria-label="Next photograph"
-            className="flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-full border border-white/20 bg-white/10 text-xs font-semibold tracking-wider text-white uppercase active:scale-95"
+            className="flex min-h-[46px] flex-1 items-center justify-center gap-1 rounded-full border border-white/20 bg-white/10 text-xs font-semibold tracking-wider text-white uppercase active:scale-95"
           >
             <span>Next</span>
             <ChevronRight className="h-4 w-4" />
