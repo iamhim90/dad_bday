@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MURTAZA 53 — The Greatest of All Time</title>
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050505;--dark:#101010;--gold:#D4AF37;--red:#D71920;--grey:#A0A0A0;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:#fff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body.lock{overflow:hidden;height:100%}
+h1,h2,h3,.big{font-family:Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-weight:400;line-height:1;letter-spacing:.02em}
+.gold{color:var(--gold)}.red{color:var(--red)}
+.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--sat) + 40px) 22px calc(var(--sab) + 40px);position:relative;overflow:hidden}
+.spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,255,255,.22),transparent 70%),radial-gradient(ellipse 80% 50% at 50% 100%,rgba(215,25,32,.22),transparent 70%)}
+.spot.warm{background:radial-gradient(ellipse 80% 55% at 50% 15%,rgba(212,175,55,.28),transparent 70%)}
+.smoke{position:absolute;inset:-20%;pointer-events:none;opacity:.35;background:radial-gradient(circle at 20% 80%,rgba(255,255,255,.12),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.1),transparent 45%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(6%,-4%,0) scale(1.1)}}
+.btn{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(20px,6vw,28px);color:#fff;background:linear-gradient(180deg,#f02a31,var(--red));border:2px solid var(--gold);padding:20px 34px;min-height:60px;border-radius:6px;cursor:pointer;box-shadow:0 0 30px rgba(215,25,32,.6);animation:pulse 1.8s infinite;max-width:100%}
+.btn.ghost{background:transparent;box-shadow:none;animation:none;font-size:18px;padding:14px 22px;min-height:48px}
+@keyframes pulse{50%{box-shadow:0 0 55px rgba(215,25,32,.95)}}
+.hidden{display:none!important}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.sub{color:var(--grey);letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin:14px 0}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:#000}
+#introText{font-size:clamp(34px,11vw,72px);line-height:1.1;min-height:3.4em;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .6s}
+#introText.on{opacity:1}
+#count{font-size:34vw;color:var(--red);text-shadow:0 0 60px rgba(215,25,32,.8)}
+/* video */
+#vid{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at center,#1a1a1a,#000 70%);display:flex;align-items:center;justify-content:center}
+#vid video{width:100%;max-height:100svh;object-fit:contain;background:#000}
+.ctl{position:absolute;z-index:3;display:flex;gap:10px;left:0;right:0;justify-content:center;bottom:calc(var(--sab) + 18px)}
+.ctl button{font:600 13px Inter;color:#fff;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:12px 16px;min-height:44px;min-width:44px}
+#vload,#verr,#vplay{position:absolute;inset:0;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:rgba(0,0,0,.8);z-index:2;padding:24px;text-align:center}
+.spin{width:44px;height:44px;border:4px solid #333;border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* reveal */
+.name{font-size:clamp(56px,20vw,150px);background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0}
+.card{width:100%;max-width:420px;border:2px solid var(--gold);background:linear-gradient(160deg,#181818,#0a0a0a);padding:22px;margin-top:28px;text-align:left;box-shadow:0 0 40px rgba(212,175,55,.2)}
+.card div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2a2a2a;font-size:14px}
+.card div:last-child{border:0}.card b{color:var(--grey);font-weight:600;letter-spacing:.1em}.card span{color:var(--gold);text-align:right;font-weight:600}
+.announce{margin-top:28px;font-size:clamp(20px,6vw,34px);color:var(--red);max-width:600px}
+/* gallery */
+section.pad{padding:calc(60px) 16px 60px;max-width:1100px;margin:auto}
+.h2{font-size:clamp(34px,10vw,72px);text-align:center}
+.cat{font-family:Anton;color:var(--gold);letter-spacing:.1em;margin:44px 0 14px;font-size:20px}
+.masonry{columns:2;column-gap:10px}
+@media(min-width:760px){.masonry{columns:3}}
+.masonry figure{break-inside:avoid;margin-bottom:10px;background:#111;overflow:hidden;border-radius:4px;cursor:pointer}
+.masonry img{width:100%;height:auto;display:block;opacity:0;transform:scale(1.06);transition:opacity .8s,transform .8s}
+.masonry img.ld{opacity:1;transform:none}
+.empty{border:1px dashed #444;border-radius:8px;padding:30px 18px;text-align:center;color:var(--grey);font-size:14px;margin-top:30px;line-height:1.6}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#lb img{max-width:100vw;max-height:82svh;object-fit:contain}
+#lb button{position:absolute;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:50%;width:48px;height:48px;font-size:22px}
+#lbx{top:calc(var(--sat) + 12px);right:12px}#lbp{left:8px;top:50%}#lbn{right:8px;top:50%}
+#lbc{position:absolute;top:calc(var(--sat) + 22px);left:16px;color:var(--grey);font-size:14px}
+#lbcap{position:absolute;bottom:calc(var(--sab) + 22px);color:#ddd;font-size:14px;padding:0 20px;text-align:center}
+/* champion */
+.qual{font-size:clamp(44px,14vw,110px);margin:6px 0}
+.quote{max-width:560px;font-size:clamp(17px,4.6vw,22px);line-height:1.6;color:#ddd;margin-top:30px;font-style:italic}
+/* belt */
+.belt{width:min(92vw,520px);filter:drop-shadow(0 0 30px rgba(212,175,55,.55));animation:flt 5s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-8px) rotateY(10deg)}}
+/* message */
+.msg{max-width:560px;text-align:left}
+.msg p{font-size:clamp(17px,4.6vw,21px);line-height:1.75;margin:0 0 22px;color:#e8e8e8}
+.msg p:first-child,.msg p:nth-last-child(-n+2){font-family:Anton;color:var(--gold);font-size:clamp(26px,7vw,38px);text-transform:uppercase;line-height:1.15}
+/* final */
+.portrait{width:min(70vw,320px);aspect-ratio:3/4;object-fit:cover;object-position:top;border:3px solid var(--gold);box-shadow:0 0 60px rgba(212,175,55,.45);margin-bottom:28px;background:linear-gradient(160deg,#222,#0a0a0a);display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:90px;color:var(--gold)}
+.row{display:flex;flex-direction:column;gap:14px;margin-top:30px;width:100%;align-items:center}
+#mute{position:fixed;z-index:90;top:calc(var(--sat) + 10px);right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head>
+<body class="lock">
+
+<div id="intro" class="screen">
+  <div class="spot"></div><div class="smoke"></div>
+  <div id="introText" class="big"></div>
+  <button id="enter" class="btn hidden">[ Enter the Arena ]</button>
+</div>
+
+<div id="vid" class="hidden">
+  <video id="v" playsinline preload="metadata"></video>
+  <div id="vload"><div class="spin"></div><div class="sub">Loading entrance…</div></div>
+  <div id="vplay" class="hidden"><button class="btn" id="vplayBtn">▶ Play Entrance</button></div>
+  <div id="verr" class="hidden"><h3 class="gold" style="font-size:28px">Video unavailable</h3><div class="sub">Check videos/murtaza-entrance.mp4</div><button class="btn ghost" id="verrGo">Continue</button></div>
+  <div class="ctl"><button id="vmute">🔊 Sound</button><button id="vreplay">↺ Replay</button><button id="vskip">Skip intro ›</button></div>
+</div>
+
+<button id="mute" class="hidden" aria-label="Toggle sound">🔊</button>
+
+<main id="site" class="hidden">
+  <section class="screen" id="reveal">
+    <div class="spot"></div><div class="smoke"></div>
+    <div class="sub rv">Introducing…</div>
+    <h1 class="name rv">Murtaza</h1>
+    <h2 class="big gold rv" style="font-size:clamp(24px,7vw,44px)">The Undisputed Legend.</h2>
+    <div class="sub rv">53 years of pure strength.</div>
+    <div class="card rv">
+      <div><b>SUPERSTAR</b><span>MURTAZA</span></div><div><b>AGE</b><span>53</span></div>
+      <div><b>CLASS</b><span>LEGEND</span></div><div><b>SPECIALITY</b><span>STRENGTH &amp; DISCIPLINE</span></div>
+      <div><b>TITLE</b><span>THE FAMILY CHAMPION</span></div>
+    </div>
+    <p class="announce big rv">"Making his way into the main event… the one and only… <span class="gold">MURTAZAAAA!</span>"</p>
+  </section>
+
+  <section class="pad" id="hof">
+    <h2 class="h2 rv">The Hall of <span class="gold">Fame</span></h2>
+    <div class="sub rv" style="text-align:center">Every legend has a story.</div>
+    <div id="gallery"></div>
+  </section>
+
+  <section class="screen" id="champ">
+    <div class="spot warm"></div>
+    <h2 class="h2 rv">Not every champion wears a <span class="gold">belt.</span></h2>
+    <div id="quals" style="margin-top:28px"></div>
+    <p class="quote rv">"Some champions win titles. Some champions build lives, support families, and inspire everyone around them."</p>
+  </section>
+
+  <section class="screen" id="title">
+    <div class="spot warm"></div><div class="smoke"></div>
+    <svg class="belt rv" viewBox="0 0 520 220" aria-label="Championship belt">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e08a"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#7a5c10"/></linearGradient></defs>
+      <rect x="4" y="60" width="512" height="100" rx="14" fill="#181818" stroke="url(#g)" stroke-width="4"/>
+      <rect x="20" y="76" width="70" height="68" rx="8" fill="url(#g)"/><rect x="430" y="76" width="70" height="68" rx="8" fill="url(#g)"/>
+      <ellipse cx="260" cy="110" rx="150" ry="100" fill="url(#g)" stroke="#fff3b0" stroke-width="3"/>
+      <ellipse cx="260" cy="110" rx="122" ry="76" fill="#0a0a0a" stroke="#7a5c10" stroke-width="3"/>
+      <text x="260" y="100" text-anchor="middle" font-family="Anton,Impact" font-size="30" fill="#D4AF37">THE GREATEST</text>
+      <text x="260" y="132" text-anchor="middle" font-family="Anton,Impact" font-size="30" fill="#D4AF37">TITLE OF ALL</text>
+      <text x="260" y="156" text-anchor="middle" font-family="Anton,Impact" font-size="14" fill="#D71920">MURTAZA · 53</text>
+    </svg>
+    <h2 class="h2 rv" style="margin-top:30px">The Greatest Title of All</h2>
+    <p class="big rv" style="font-size:clamp(22px,6vw,36px);margin-top:26px;color:var(--grey)">Not the champion of a ring.</p>
+    <p class="big gold rv" style="font-size:clamp(30px,9vw,56px);margin-top:10px">The champion of our family.</p>
+    <p class="sub rv" style="margin-top:28px">Murtaza — the family's greatest champion.</p>
+  </section>
+
+  <section class="screen" id="msgS">
+    <div class="spot warm"></div>
+    <h2 class="h2 rv" style="margin-bottom:34px">The main event <span class="gold">isn't over.</span></h2>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <section class="screen" id="final">
+    <div class="spot"></div><div class="smoke"></div>
+    <div id="portrait"></div>
+    <h2 class="big rv" style="font-size:clamp(28px,8vw,52px)">53 Years.<br>One Legend.<br><span class="gold">Infinite Memories.</span></h2>
+    <h1 class="name rv" style="font-size:clamp(38px,12vw,90px);margin-top:26px">Happy Birthday, Murtaza!</h1>
+    <div class="big red rv" style="font-size:clamp(20px,6vw,30px)">The Greatest of All Time.</div>
+    <div class="sub rv" style="margin-top:26px">Made with love for Dad.</div>
+    <div class="row">
+      <button class="btn" id="relive">[ Relive the Entrance ]</button>
+      <button class="btn ghost" id="toGallery">Revisit the Gallery</button>
+    </div>
+  </section>
+</main>
+
+<div id="lb" class="hidden"><div id="lbc"></div><img id="lbi" alt=""><div id="lbcap"></div>
+  <button id="lbx" aria-label="Close">✕</button><button id="lbp" aria-label="Previous">‹</button><button id="lbn" aria-label="Next">›</button></div>
+
+<script src="data/config.js"></script>
+<script>
+(()=>{
+const C=CONFIG,$=id=>document.getElementById(id),body=document.body;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- Sound manager: one place for all audio ---- */
+const Sound={muted:false,amb:null,
+  init(){if(C.assets.ambience&&!this.amb){this.amb=new Audio(C.assets.ambience);this.amb.loop=true;this.amb.volume=.25;}},
+  setMuted(m){this.muted=m;$('v').muted=m;if(this.amb)this.amb.muted=m;$('mute').textContent=m?'🔇':'🔊';$('vmute').textContent=m?'🔇 Muted':'🔊 Sound'},
+  startAmbience(){this.init();if(this.amb&&!this.muted)this.amb.play().catch(()=>{})},
+  stopAll(){$('v').pause();if(this.amb)this.amb.pause()}
+};
+const tm=()=>Sound.setMuted(!Sound.muted);$('mute').onclick=tm;$('vmute').onclick=tm;
+
+/* ---- Intro sequence ---- */
+let timers=[];const T=(f,ms)=>timers.push(setTimeout(f,ms));
+function intro(){
+  timers.forEach(clearTimeout);timers=[];
+  body.classList.add('lock');$('intro').classList.remove('hidden');$('site').classList.add('hidden');$('mute').classList.add('hidden');
+  const t=$('introText'),e=$('enter');e.classList.add('hidden');
+  const show=(h,ms,cls)=>{T(()=>{t.classList.remove('on');setTimeout(()=>{t.innerHTML=h;t.classList.add('on')},300)},ms)};
+  const q=reduce?.5:1;
+  show('The road to<br><span class="gold">greatness…</span>',0);
+  show('One man.<br>One legacy.<br><span class="red">53 years.</span>',2600*q);
+  ['3','2','1'].forEach((n,i)=>show(`<span id="count">${n}</span>`,5600*q+i*900*q));
+  show('Ladies and gentlemen…',8700*q);
+  T(()=>{t.classList.remove('on');setTimeout(()=>{t.innerHTML='Welcome to the<br><span class="gold">Main Event!</span>';t.classList.add('on');e.classList.remove('hidden')},300)},11000*q);
+}
+$('enter').onclick=()=>{Sound.setMuted(false);playVideo()};
+
+/* ---- Video ---- */
+const v=$('v');let ended=false;
+function playVideo(){
+  $('intro').classList.add('hidden');$('vid').classList.remove('hidden');
+  ['vplay','verr'].forEach(i=>$(i).classList.add('hidden'));$('vload').classList.remove('hidden');
+  if(!v.src||!v.src.includes(C.assets.video))v.src=C.assets.video;
+  ended=false;v.currentTime=0;v.muted=Sound.muted;
+  v.play().catch(()=>{$('vload').classList.add('hidden');$('vplay').classList.remove('hidden')});
+}
+v.addEventListener('playing',()=>{$('vload').classList.add('hidden');$('vplay').classList.add('hidden')});
+v.addEventListener('waiting',()=>$('vload').classList.remove('hidden'));
+v.addEventListener('error',()=>{$('vload').classList.add('hidden');$('verr').classList.remove('hidden')});
+v.addEventListener('ended',()=>finishVideo());
+$('vplayBtn').onclick=()=>{$('vplay').classList.add('hidden');v.play().catch(()=>$('verr').classList.remove('hidden'))};
+$('vreplay').onclick=()=>{v.currentTime=0;v.play().catch(()=>{})};
+$('vskip').onclick=()=>finishVideo();
+$('verrGo').onclick=()=>finishVideo();
+function finishVideo(){
+  if(ended)return;ended=true;v.pause();
+  $('vid').classList.add('hidden');$('site').classList.remove('hidden');$('mute').classList.remove('hidden');
+  body.classList.remove('lock');scrollTo(0,0);observe();Sound.startAmbience();
+}
+
+/* ---- Reveal on scroll ---- */
+let io;function observe(){
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in')}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)});
+}
+
+/* ---- Content ---- */
+$('quals').innerHTML=['Strength.','Discipline.','Resilience.','Dedication.','Family.','Love.'].map((q,i)=>`<h3 class="qual rv ${i%2?'gold':''}">${q}</h3>`).join('');
+$('msg').innerHTML=C.message.map(p=>`<p class="rv">${p}</p>`).join('');
+const P=C.photos;
+if(C.portrait){$('portrait').innerHTML=`<img class="portrait" src="${C.portrait}" alt="Murtaza" style="margin:0 auto 28px;display:block">`}
+else $('portrait').innerHTML='<div class="portrait" style="margin:0 auto 28px">M</div>';
+
+/* ---- Gallery ---- */
+const g=$('gallery');
+if(!P.length){g.innerHTML=Object.values(C.categories).map(c=>`<div class="cat">${c}</div>`).join('')+'<div class="empty">No photographs added yet.<br>Drop images into <b>images/</b> and list them in <b>data/config.js</b> — they will appear here with a full lightbox.</div>'}
+else{
+  let idx=0,html='';
+  Object.entries(C.categories).forEach(([k,label])=>{
+    const set=P.map((p,i)=>({...p,i})).filter(p=>(p.category||'legendary')===k);
+    if(!set.length)return;
+    html+=`<div class="cat rv">${label}</div><div class="masonry">`+set.map(p=>`<figure data-i="${p.i}"><img loading="lazy" decoding="async" src="${p.src}" alt="${p.caption||'Murtaza'}"></figure>`).join('')+'</div>';
+  });
+  g.innerHTML=html;
+  g.querySelectorAll('img').forEach(im=>{im.complete?im.classList.add('ld'):im.onload=()=>im.classList.add('ld')});
+  g.onclick=e=>{const f=e.target.closest('figure');if(f)open(+f.dataset.i)};
+}
+let cur=0;
+function open(i){cur=i;$('lb').classList.remove('hidden');body.classList.add('lock');draw()}
+function draw(){const p=P[cur];$('lbi').src=p.src;$('lbcap').textContent=p.caption||'';$('lbc').textContent=`${cur+1} / ${P.length}`}
+const step=d=>{cur=(cur+d+P.length)%P.length;draw()};
+const close=()=>{$('lb').classList.add('hidden');body.classList.remove('lock')};
+$('lbx').onclick=close;$('lbp').onclick=()=>step(-1);$('lbn').onclick=()=>step(1);
+addEventListener('keydown',e=>{if($('lb').classList.contains('hidden'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let sx=0;$('lb').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+$('lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
+
+/* ---- Finale ---- */
+$('relive').onclick=()=>{Sound.stopAll();scrollTo(0,0);intro()};
+$('toGallery').onclick=()=>$('hof').scrollIntoView({behavior:'smooth'});
+
+intro();
+})();
+</script>
+</body></html>

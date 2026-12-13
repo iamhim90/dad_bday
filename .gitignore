@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+murtaza53/node_modules/
+murtaza53/dist/
+
+# Raw unoptimized source inbox (optimized WebP & video assets live in murtaza53/public/)
+dad__asset/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log

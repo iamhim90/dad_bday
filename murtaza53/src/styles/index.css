@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --arena-black: #050505;
+  --arena-surface: #101010;
+  --arena-red: #D71920;
+  --arena-gold: #D4AF37;
+  --arena-gold-bright: #F6E08A;
+  --arena-muted: #A0A0A0;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --font-display: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-condensed: 'Bebas Neue', 'Anton', Impact, sans-serif;
+  --font-body: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--arena-black);
+    color: #ffffff;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--arena-black);
+    color: #ffffff;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100svh;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  line-height: 0.96;
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Gold metallic typography treatment */
+.text-gold-metallic {
+  background: linear-gradient(180deg, #fff8dc 0%, #f6e08a 28%, #d4af37 64%, #8f6b14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-silver-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 65%, #71717a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Arena spotlight beams & subtle smoke */
+.arena-spotlight {
+  background:
+    radial-gradient(ellipse 68% 42% at 50% -5%, rgba(255, 255, 255, 0.2), transparent 68%),
+    radial-gradient(ellipse 75% 48% at 50% 105%, rgba(215, 25, 32, 0.2), transparent 72%);
+}
+
+.arena-spotlight-gold {
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 10%, rgba(212, 175, 55, 0.24), transparent 70%),
+    radial-gradient(ellipse 65% 40% at 50% 95%, rgba(212, 175, 55, 0.08), transparent 72%);
+}
+
+.arena-beam-left {
+  background: conic-gradient(from 155deg at 15% -10%, transparent 0deg, rgba(255, 255, 255, 0.08) 12deg, rgba(212, 175, 55, 0.05) 20deg, transparent 32deg);
+}
+
+.arena-beam-right {
+  background: conic-gradient(from 195deg at 85% -10%, transparent 0deg, rgba(215, 25, 32, 0.08) 10deg, rgba(255, 255, 255, 0.06) 20deg, transparent 32deg);
+}
+
+@keyframes smokeDrift {
+  0% {
+    transform: translate3d(-4%, 2%, 0) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(-2%, 4%, 0) scale(1.03);
+    opacity: 0.26;
+  }
+}
+
+.arena-smoke {
+  background:
+    radial-gradient(circle at 22% 78%, rgba(255, 255, 255, 0.1), transparent 42%),
+    radial-gradient(circle at 78% 68%, rgba(215, 25, 32, 0.08), transparent 46%),
+    radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.06), transparent 50%);
+  animation: smokeDrift 16s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(215, 25, 32, 0.55), 0 0 12px rgba(212, 175, 55, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 46px rgba(215, 25, 32, 0.85), 0 0 26px rgba(212, 175, 55, 0.6);
+  }
+}
+
+.btn-arena-primary {
+  animation: goldPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes beltFloat {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(4deg);
+  }
+}
+
+.belt-float {
+  animation: beltFloat 5s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-20deg);
+  }
+}
+
+.shimmer-sweep {
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+}
+
+/* Horizontal scrollbar hiding for mobile category tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area helpers */
+.pt-safe {
+  padding-top: calc(var(--sat) + 1rem);
+}
+.pb-safe {
+  padding-bottom: calc(var(--sab) + 1rem);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .arena-smoke,
+  .btn-arena-primary,
+  .belt-float,
+  .shimmer-sweep {
+    animation: none !important;
+  }
+}
